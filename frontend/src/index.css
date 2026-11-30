@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html, body, #root { height: 100%; }
+body {
+  @apply bg-stone-100 text-stone-900 font-sans antialiased;
+  font-size: 17px;                 /* larger base size for easy reading */
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button { touch-action: manipulation; }
+input, select, textarea { font-size: 16px; } /* stops iOS zoom-on-focus */
+
+@layer components {
+  .card { @apply bg-white rounded-3xl border border-stone-200 shadow-sm; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl font-semibold px-5 min-h-[52px] text-base transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-300; }
+  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-green { @apply bg-emerald-600 text-white hover:bg-emerald-700; }
+  .btn-red { @apply bg-rose-600 text-white hover:bg-rose-700; }
+  .btn-ghost { @apply bg-white text-stone-800 border-2 border-stone-200 hover:bg-stone-50; }
+  .btn-soft { @apply bg-brand-50 text-brand-800 hover:bg-brand-100; }
+  .input { @apply w-full rounded-2xl border-2 border-stone-200 bg-white px-4 min-h-[52px] focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+  .label { @apply block text-sm font-semibold text-stone-600 mb-1.5; }
+}
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 9999px; }
