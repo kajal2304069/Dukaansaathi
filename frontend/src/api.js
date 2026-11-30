@@ -1,3 +1,4 @@
+const BASE = import.meta.env.VITE_API_URL || ''   // empty = same server
 const TOKEN_KEY = 'ds_token'
 export const getToken = () => {
   try { return localStorage.getItem(TOKEN_KEY) } catch { return null }
@@ -14,7 +15,7 @@ async function req(method, url, body) {
   if (body && !(body instanceof FormData)) headers['Content-Type'] = 'application/json'
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
-  const res = await fetch(url, {
+  const res = await fetch(BASE + url, {
     method,
     headers,
     body: body ? (body instanceof FormData ? body : JSON.stringify(body)) : undefined,
