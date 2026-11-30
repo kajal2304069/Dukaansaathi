@@ -1,0 +1,25 @@
+# Start everything with one command:   docker compose up --build
+# Then open http://localhost:3000
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # Empty = built-in SQLite database (kept in the volume below). For Neon/Supabase set DATABASE_URL in your shell or a .env file.
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/dukaan.db}
+      SECRET_KEY: ${SECRET_KEY:-change-this-secret-before-real-use}
+      # true = demo shop  (login: demo / password: demo123)  with sample customers, stock and sales
+      SEED_DEMO: ${SEED_DEMO:-true}
+    volumes:
+      - dukaan-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,os;urllib.request.urlopen('http://localhost:'+os.environ.get('PORT','3000')+'/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  dukaan-data:
